@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucem Redde — Le Sceau d'Horace</title>
+  <style>
+    :root {
+      --bg-dark: #0f131f;
+      --bg-card: #1a2033;
+      --parchment: #f6eedc;
+      --parchment-dark: #e6d7b8;
+      --ink: #2a2118;
+      --gold: #d4a338;
+      --gold-bright: #f5c95b;
+      --crimson: #8f2424;
+      --emerald: #266b45;
+      --border: #4a3c28;
+      --transition: 0.7s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top, #1b243b 0%, #0b0e17 100%);
+      color: #f2ead8;
+      min-height: 100vh;
+      transition: background var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.light-1 {
+      background: radial-gradient(circle at top, #273352 0%, #101524 100%);
+    }
+    body.light-2 {
+      background: radial-gradient(circle at top, #463b2a 0%, #191722 100%);
+    }
+    body.light-3 {
+      background: radial-gradient(circle at top, #825b23 0%, #261e1a 100%);
+    }
+    body.light-4 {
+      background: radial-gradient(circle at top, #e3a83b 0%, #5c3a14 100%);
+    }
+
+    /* Header */
+    header {
+      background: rgba(12, 14, 22, 0.88);
+      border-bottom: 2px solid var(--gold);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sun-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-bright), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      font-weight: bold;
+      font-size: 1.2rem;
+      box-shadow: 0 0 12px rgba(245, 201, 91, 0.4);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: #c9bfa9;
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #5c5340;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #8f846d;
+      background: #171a26;
+      transition: all 0.4s;
+    }
+
+    .step-dot.active {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 10px rgba(245, 201, 91, 0.45);
+    }
+
+    .step-dot.done {
+      background: var(--emerald);
+      border-color: #4ec483;
+      color: #fff;
+    }
+
+    .step-line {
+      width: 18px;
+      height: 2px;
+      background: #4a4335;
+    }
+
+    .timer-box {
+      background: #1a1f2e;
+      border: 1px solid var(--gold);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      color: var(--gold-bright);
+      font-size: 0.95rem;
+    }
+
+    .btn-codex {
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-codex:hover {
+      background: var(--gold-bright);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 0 18px;
+      flex: 1;
+    }
+
+    .parchment-panel {
+      background: var(--parchment);
+      color: var(--ink);
+      border: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .room-tag {
+      display: inline-block;
+      background: var(--crimson);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      color: #3
